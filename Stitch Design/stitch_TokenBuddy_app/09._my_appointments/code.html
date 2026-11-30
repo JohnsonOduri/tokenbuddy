@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediNest — My Appointments</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-sage': '#7D9670',
+        'on-deep-sage': '#171C17',
+        'soft-sage': '#A2B990',
+        'on-soft-sage': '#171C17',
+        'sage-deep': '#4D6543',
+        'on-sage-deep': '#FFFFFF',
+        'sage-tint': '#EEF2E6',
+        'on-sage-tint': '#364D2D',
+        'pastel-lemon': '#F3F29A',
+        'on-pastel-lemon': '#171C17',
+        'pale-cream': '#FAF9C9',
+        'on-pale-cream': '#171C17',
+        'primary-cta': '#171C17',
+        'on-primary-cta': '#FFFFFF',
+        'surface': '#F8F9F5',
+        'on-surface': '#171C17',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#171C17',
+        'text-secondary': '#60685C',
+        'border-subtle': '#E5E9DF',
+        'disabled': '#DDE2D8',
+        'on-disabled': '#5F665B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press-feedback': '120ms',
+        'screen-enter': '260ms',
+        'sheet-enter': '300ms',
+      },
+      transitionDelay: {
+        'press-feedback': '0ms',
+        'screen-enter': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-feedback': 'ease-out',
+        'screen-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-3xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex-1 flex flex-col gap-xl px-xl pt-2xl pb-3xl">
+
+      <!-- Heading -->
+      <header class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+          My Appointments
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+          Track upcoming visits and past consultations.
+        </p>
+      </header>
+
+      <!-- Segmented Tabs -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+        <div role="tablist" aria-label="Appointment status" class="grid grid-cols-3 gap-xs rounded-full bg-surface-card border border-border-subtle p-xs">
+          <button role="tab" id="tab-upcoming" aria-selected="true" aria-controls="panel-upcoming" class="appt-tab rounded-full bg-primary-cta text-on-primary-cta py-sm px-md text-center transition-colors duration-press-feedback">
+            <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">Upcoming</span>
+          </button>
+          <button role="tab" id="tab-completed" aria-selected="false" aria-controls="panel-completed" class="appt-tab rounded-full text-text-secondary py-sm px-md text-center transition-colors duration-press-feedback">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Completed</span>
+          </button>
+          <button role="tab" id="tab-cancelled" aria-selected="false" aria-controls="panel-cancelled" class="appt-tab rounded-full text-text-secondary py-sm px-md text-center transition-colors duration-press-feedback">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Cancelled</span>
+          </button>
+        </div>
+
+        <!-- Upcoming Panel -->
+        <div role="tabpanel" id="panel-upcoming" aria-labelledby="tab-upcoming" class="mt-xl flex flex-col gap-lg">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-card border border-border-subtle p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbRJl2ifvA4NpbnkiPRabyGOKLunNG9ZKEm4lsAFiUNOz_NNzULfzJg0xT3HwZDaEwEDcRfj7oTH54a8JhSz9nVUgmbVLnUl4izQecfjwiUZh8BUVmCCJb6W467Y5H2wu9F6ns62WPGcd1ZgG0_t5tkUPxMqZXxPP1vhARr07erH9BykNxPPvgQXA7rbA_95ymlpy65E8Dy_hSA79GGUHB1HAMoGgkG_2gbj-fQuDUVi9oKzg" alt="Dr. Arjun Mehta" class="w-14 h-14 rounded-full object-cover object-top bg-sage-tint shrink-0">
+                <div class="min-w-0">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Dr. Arjun Mehta</h2>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-text-secondary truncate">Cardiologist · Apollo Hospitals</p>
+                </div>
+              </div>
+              <span class="rounded-full bg-sage-tint text-on-sage-tint px-md py-xs shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between rounded-md bg-surface px-md py-sm">
+              <div class="inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px] text-on-sage-tint" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Thu, 14 May 2026</span>
+              </div>
+              <div class="inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px] text-on-sage-tint" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-semibold tabular-nums">09:30 AM</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center gap-sm">
+              <a href="../10-appointment-details/AppointmentDetails.html" class="flex-1 rounded-full bg-primary-cta text-on-primary-cta py-sm px-lg text-center transition-transform duration-press-feedback active:scale-95">
+                <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">View Details</span>
+              </a>
+              <a href="../10-appointment-details/AppointmentDetails.html" class="rounded-full bg-surface text-on-surface border border-border-subtle py-sm px-lg text-center transition-transform duration-press-feedback active:scale-95">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+              </a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-card border border-border-subtle p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFmpLXvecKbENV6y5xoxMZoPChJBjpfcAiVnSHczuIFppwEjn6y_8cyePMBPctD5Be5OZd-wap8WW5sbAujwoLzZle3GDdaptz2fB7Tw6N0byQRmsvzoBVEFpbfA7QLTNEBPT18cuDAMxW3c9kEX_bCV0nVmH0jaonQWbgLAyO2HS9lsYN3EWFvBuqwuSvAfNCWf6utNi3p4DHSZ6zBIl4sPR4EEQl5iJfk4zv9Fy3nIXCP0j0" alt="Dr. Ananya Rao" class="w-14 h-14 rounded-full object-cover object-top bg-sage-tint shrink-0">
+                <div class="min-w-0">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Dr. Ananya Rao</h2>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-text-secondary truncate">Dermatologist · Yashoda Hospitals</p>
+                </div>
+              </div>
+              <span class="rounded-full bg-pastel-lemon text-on-pastel-lemon px-md py-xs shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Scheduled</span>
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between rounded-md bg-surface px-md py-sm">
+              <div class="inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px] text-on-sage-tint" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Mon, 18 May 2026</span>
+              </div>
+              <div class="inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px] text-on-sage-tint" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-semibold tabular-nums">11:00 AM</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center gap-sm">
+              <a href="../10-appointment-details/AppointmentDetails.html" class="flex-1 rounded-full bg-primary-cta text-on-primary-cta py-sm px-lg text-center transition-transform duration-press-feedback active:scale-95">
+                <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">View Details</span>
+              </a>
+              <a href="../10-appointment-details/AppointmentDetails.html" class="rounded-full bg-surface text-on-surface border border-border-subtle py-sm px-lg text-center transition-transform duration-press-feedback active:scale-95">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Completed Panel -->
+        <div role="tabpanel" id="panel-completed" aria-labelledby="tab-completed" hidden class="mt-xl flex flex-col gap-lg">
+          <article class="rounded-lg bg-surface-card border border-border-subtle p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwiPFvKmjof4eJx484N5A2-el3m2dX5zEOp3hKUwefDYFFO3Y7Zi4u2EW4MT4tsJNgK9mkXAMXfUIOvLuVel7OZ7PwcQq2I5jVFMAloLAw-TfIlQSnJlgE4I0koT9Hy4rHnZCZK2dqMCtDl-aL24AQfGT0BE_VTK8woHlXKkXQ-BvZZIUGFp_nf1hh4iqR5pnaOb8_PDZDfSzynXhJ28Rhlm1-hhsK-z6oFAZTEGsKm-cA_a01" alt="Dr. Vikram Nair" class="w-14 h-14 rounded-full object-cover object-top bg-sage-tint shrink-0">
+                <div class="min-w-0">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Dr. Vikram Nair</h2>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-text-secondary truncate">Neurologist · KIMS Hospitals</p>
+                </div>
+              </div>
+              <span class="rounded-full bg-sage-tint text-on-sage-tint px-md py-xs shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Completed</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between rounded-md bg-surface px-md py-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary tabular-nums">02 May 2026 · 04:00 PM</span>
+              <a href="../05-doctor-profile/DoctorProfile.html" data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-sage-tint">Book Again</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Cancelled Panel (Empty State) -->
+        <div role="tabpanel" id="panel-cancelled" aria-labelledby="tab-cancelled" hidden class="mt-xl">
+          <div class="rounded-lg bg-pale-cream border border-border-subtle p-2xl flex flex-col items-center text-center gap-md">
+            <span class="w-12 h-12 rounded-full bg-surface-card text-on-sage-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]">event_available</span>
+            </span>
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-pale-cream">No cancelled visits</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-pale-cream/80 text-pretty">
+                All your scheduled appointments are on track. Need to book a new visit?
+              </p>
+            </div>
+            <a href="../03-explore-hospitals/ExploreHospitals.html" class="rounded-full bg-primary-cta text-on-primary-cta px-xl py-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">Find a Doctor</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating Dark Pill Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-lg left-1/2 -translate-x-1/2 w-[350px] z-30">
+      <div class="rounded-full bg-primary-cta p-xs flex items-center justify-between shadow-lg">
+        <a href="../02-home/Home.html" aria-label="Home" class="flex items-center justify-center rounded-full text-on-primary-cta/75 hover:text-on-primary-cta px-md py-sm">
+          <span class="material-symbols-outlined text-[22px]">home</span>
+        </a>
+        <a href="../03-explore-hospitals/ExploreHospitals.html" aria-label="Explore" class="flex items-center justify-center rounded-full text-on-primary-cta/75 hover:text-on-primary-cta px-md py-sm">
+          <span class="material-symbols-outlined text-[22px]">explore</span>
+        </a>
+        <a href="../09-my-appointments/MyAppointments.html" aria-current="page" class="flex items-center gap-xs rounded-full bg-surface-card text-on-surface-card px-lg py-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_month</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">Bookings</span>
+        </a>
+        <a href="../12-patient-profile/PatientProfile.html" aria-label="Profile" class="flex items-center justify-center rounded-full text-on-primary-cta/75 hover:text-on-primary-cta px-md py-sm">
+          <span class="material-symbols-outlined text-[22px]">person</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.appt-tab');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('aria-controls');
+        tabs.forEach(t => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', active);
+          t.className = active
+            ? 'appt-tab rounded-full bg-primary-cta text-on-primary-cta py-sm px-md text-center transition-colors duration-press-feedback'
+            : 'appt-tab rounded-full text-text-secondary py-sm px-md text-center transition-colors duration-press-feedback';
+        });
+        panels.forEach(p => {
+          if (p.id === target) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

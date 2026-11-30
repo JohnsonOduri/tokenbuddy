@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediNest — Hospital Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-sage': '#7D9670',
+        'on-deep-sage': '#171C17',
+        'soft-sage': '#A2B990',
+        'on-soft-sage': '#171C17',
+        'sage-deep': '#4D6543',
+        'on-sage-deep': '#FFFFFF',
+        'sage-tint': '#EEF2E6',
+        'on-sage-tint': '#364D2D',
+        'pastel-lemon': '#F3F29A',
+        'on-pastel-lemon': '#171C17',
+        'pale-cream': '#FAF9C9',
+        'on-pale-cream': '#171C17',
+        'primary-cta': '#171C17',
+        'on-primary-cta': '#FFFFFF',
+        'surface': '#F8F9F5',
+        'on-surface': '#171C17',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#171C17',
+        'text-secondary': '#60685C',
+        'border-subtle': '#E5E9DF',
+        'disabled': '#DDE2D8',
+        'on-disabled': '#5F665B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press-feedback': '120ms',
+        'screen-enter': '260ms',
+        'sheet-enter': '300ms',
+      },
+      transitionDelay: {
+        'press-feedback': '0ms',
+        'screen-enter': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-feedback': 'ease-out',
+        'screen-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-3xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Hero Image -->
+    <div class="relative h-64 w-full overflow-hidden rounded-b-xl">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8rPUB-36ZNo0GOKyT5k1SUAsOJ4M4hwglpZa82bZi3mADRXHCPP30goO3xielCvoO30J064pz0Z5D8za-pc54EBx1ef0vzo671m9dD3HgFs3WkQf1sqyxDyu4hAEuL4mEz-tjy_qZy0tKJXA7MNlJ2LnNfPuKiDGu_7ujaVPXxT878HU8gLj4CTA1kmDyiIDbMBQ16YL57vAJGmIVk4Df22UrHcjozaRfQYcjI9CSUDs8qHMMfiWS" alt="Apollo Hospitals Jubilee Hills" class="w-full h-full object-cover">
+      <div class="absolute inset-x-0 top-0 p-xl flex items-center justify-between">
+        <a href="../03-explore-hospitals/ExploreHospitals.html" aria-label="Back to hospitals" class="w-10 h-10 rounded-full bg-surface-card/90 text-on-surface border border-border-subtle flex items-center justify-center transition-transform duration-press-feedback active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <button id="fav-btn" type="button" aria-label="Save hospital" aria-pressed="false" class="w-10 h-10 rounded-full bg-surface-card/90 text-on-surface border border-border-subtle flex items-center justify-center transition-transform duration-press-feedback active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">favorite</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="flex-1 flex flex-col gap-xl px-xl pt-xl">
+      <!-- Hospital Info -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Apollo Hospitals
+            </h1>
+            <div class="flex items-center gap-xs text-text-secondary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Road No. 72, Jubilee Hills, Hyderabad</span>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-xs rounded-full bg-pastel-lemon px-md py-xs shrink-0">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md font-semibold tabular-nums">4.9</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-md text-text-secondary">
+          <div class="inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-on-sage-tint" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Open 24 Hours</span>
+          </div>
+          <span>·</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1,240 verified reviews</span>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+          Accredited multi-specialty center known for cardiac sciences, neurosciences, orthopedics, and personalized outpatient care.
+        </p>
+
+        <!-- Stats Row: Doctors | Specialties | Rating -->
+        <div class="grid grid-cols-3 gap-sm rounded-lg bg-surface-card border border-border-subtle p-md text-center">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">24</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Doctors</span>
+          </div>
+          <div class="flex flex-col gap-xs border-x border-border-subtle">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">12</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Specialties</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">4.9 ★</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Rating</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Specialists -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Our Specialists</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint font-semibold">At Apollo Hospitals</span>
+        </div>
+
+        <!-- Specialty Filter -->
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar -mx-xl px-xl">
+          <button type="button" class="spec-chip shrink-0 rounded-full bg-deep-sage text-on-deep-sage px-lg py-xs" data-spec="all">
+            <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">All</span>
+          </button>
+          <button type="button" class="spec-chip shrink-0 rounded-full bg-surface-card border border-border-subtle text-on-surface px-lg py-xs" data-spec="Cardiology">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Cardiology</span>
+          </button>
+          <button type="button" class="spec-chip shrink-0 rounded-full bg-surface-card border border-border-subtle text-on-surface px-lg py-xs" data-spec="Orthopedics">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Orthopedics</span>
+          </button>
+          <button type="button" class="spec-chip shrink-0 rounded-full bg-surface-card border border-border-subtle text-on-surface px-lg py-xs" data-spec="Neurology">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Neurology</span>
+          </button>
+        </div>
+
+        <!-- Doctors List -->
+        <div class="flex flex-col gap-md">
+          <article data-spec="Cardiology" class="doc-card rounded-lg bg-surface-card border border-border-subtle p-lg flex flex-col gap-md">
+            <div class="flex items-center gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbRJl2ifvA4NpbnkiPRabyGOKLunNG9ZKEm4lsAFiUNOz_NNzULfzJg0xT3HwZDaEwEDcRfj7oTH54a8JhSz9nVUgmbVLnUl4izQecfjwiUZh8BUVmCCJb6W467Y5H2wu9F6ns62WPGcd1ZgG0_t5tkUPxMqZXxPP1vhARr07erH9BykNxPPvgQXA7rbA_95ymlpy65E8Dy_hSA79GGUHB1HAMoGgkG_2gbj-fQuDUVi9oKzg" alt="Dr. Arjun Mehta" class="w-16 h-16 rounded-md object-cover object-top bg-sage-tint shrink-0">
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Dr. Arjun Mehta</h3>
+                  <span class="rounded-full bg-sage-tint text-on-sage-tint px-sm py-xs shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Available Today</span>
+                  </span>
+                </div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary">Cardiologist · 12 yrs exp.</p>
+                <div class="flex items-center gap-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-semibold tabular-nums">★ 4.9</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary tabular-nums">₹800 fee</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-sm border-t border-border-subtle">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Next slot: Today, 09:30 AM</span>
+              <a href="../05-doctor-profile/DoctorProfile.html" class="rounded-full bg-primary-cta text-on-primary-cta px-lg py-sm transition-transform duration-press-feedback active:scale-95">
+                <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">View Profile</span>
+              </a>
+            </div>
+          </article>
+
+          <article data-spec="Orthopedics" class="doc-card rounded-lg bg-surface-card border border-border-subtle p-lg flex flex-col gap-md">
+            <div class="flex items-center gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_Sld4dQfpAS__lybgrTjwXu0ze856FAx8-pEAKJ5I32Qo-71dJ9YQrj1ovZ2GyOddyoq5aXDMAbb3XfGMPVoIjAnAxBZGxDPPULQYYiRMmnBvQJ5Fbp_xiYD6rQCWSDySwxXdPaC68uvtnTRg2UxXMoA3pEl3WyeDIBZ_8sZ1WRsRJUWOmzORkPo9F4aMKqw1ndPF9gosRzkHcHimX7sRLBzIUzGPQW4wHG5-B4iKqbjKQA4" alt="Dr. Meera Reddy" class="w-16 h-16 rounded-md object-cover object-top bg-sage-tint shrink-0">
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Dr. Meera Reddy</h3>
+                  <span class="rounded-full bg-pale-cream text-on-pale-cream px-sm py-xs shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Tomorrow</span>
+                  </span>
+                </div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary">Orthopedics · 10 yrs exp.</p>
+                <div class="flex items-center gap-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-semibold tabular-nums">★ 4.8</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary tabular-nums">₹750 fee</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-sm border-t border-border-subtle">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Next slot: Thu, 11:00 AM</span>
+              <a href="../05-doctor-profile/DoctorProfile.html" class="rounded-full bg-primary-cta text-on-primary-cta px-lg py-sm transition-transform duration-press-feedback active:scale-95">
+                <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">View Profile</span>
+              </a>
+            </div>
+          </article>
+
+          <article data-spec="Neurology" class="doc-card rounded-lg bg-surface-card border border-border-subtle p-lg flex flex-col gap-md">
+            <div class="flex items-center gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwiPFvKmjof4eJx484N5A2-el3m2dX5zEOp3hKUwefDYFFO3Y7Zi4u2EW4MT4tsJNgK9mkXAMXfUIOvLuVel7OZ7PwcQq2I5jVFMAloLAw-TfIlQSnJlgE4I0koT9Hy4rHnZCZK2dqMCtDl-aL24AQfGT0BE_VTK8woHlXKkXQ-BvZZIUGFp_nf1hh4iqR5pnaOb8_PDZDfSzynXhJ28Rhlm1-hhsK-z6oFAZTEGsKm-cA_a01" alt="Dr. Vikram Nair" class="w-16 h-16 rounded-md object-cover object-top bg-sage-tint shrink-0">
+              <div class="flex-1 min-w-0 flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Dr. Vikram Nair</h3>
+                  <span class="rounded-full bg-sage-tint text-on-sage-tint px-sm py-xs shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Available Today</span>
+                  </span>
+                </div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary">Neurologist · 15 yrs exp.</p>
+                <div class="flex items-center gap-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-semibold tabular-nums">★ 4.9</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary tabular-nums">₹950 fee</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-sm border-t border-border-subtle">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Next slot: Today, 02:30 PM</span>
+              <a href="../05-doctor-profile/DoctorProfile.html" class="rounded-full bg-primary-cta text-on-primary-cta px-lg py-sm transition-transform duration-press-feedback active:scale-95">
+                <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">View Profile</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const favBtn = document.getElementById('fav-btn');
+    favBtn.addEventListener('click', () => {
+      const pressed = favBtn.getAttribute('aria-pressed') === 'true';
+      favBtn.setAttribute('aria-pressed', !pressed);
+      favBtn.querySelector('.material-symbols-outlined').style.fontVariationSettings = !pressed ? "'FILL' 1" : "'FILL' 0";
+    });
+    const specChips = document.querySelectorAll('.spec-chip');
+    const docCards = document.querySelectorAll('.doc-card');
+    specChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const spec = chip.dataset.spec;
+        specChips.forEach(c => {
+          const active = c === chip;
+          c.className = active
+            ? 'spec-chip shrink-0 rounded-full bg-deep-sage text-on-deep-sage px-lg py-xs font-semibold'
+            : 'spec-chip shrink-0 rounded-full bg-surface-card border border-border-subtle text-on-surface px-lg py-xs';
+        });
+        docCards.forEach(d => {
+          d.style.display = (spec === 'all' || d.dataset.spec === spec) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

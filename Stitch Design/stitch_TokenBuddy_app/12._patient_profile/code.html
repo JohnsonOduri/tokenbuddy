@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediNest — Patient Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-sage': '#7D9670',
+        'on-deep-sage': '#171C17',
+        'soft-sage': '#A2B990',
+        'on-soft-sage': '#171C17',
+        'sage-deep': '#4D6543',
+        'on-sage-deep': '#FFFFFF',
+        'sage-tint': '#EEF2E6',
+        'on-sage-tint': '#364D2D',
+        'pastel-lemon': '#F3F29A',
+        'on-pastel-lemon': '#171C17',
+        'pale-cream': '#FAF9C9',
+        'on-pale-cream': '#171C17',
+        'primary-cta': '#171C17',
+        'on-primary-cta': '#FFFFFF',
+        'surface': '#F8F9F5',
+        'on-surface': '#171C17',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#171C17',
+        'text-secondary': '#60685C',
+        'border-subtle': '#E5E9DF',
+        'disabled': '#DDE2D8',
+        'on-disabled': '#5F665B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press-feedback': '120ms',
+        'screen-enter': '260ms',
+        'sheet-enter': '300ms',
+      },
+      transitionDelay: {
+        'press-feedback': '0ms',
+        'screen-enter': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-feedback': 'ease-out',
+        'screen-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-3xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex-1 flex flex-col gap-2xl px-xl pt-2xl pb-3xl">
+
+      <!-- Profile Header -->
+      <header class="flex flex-col items-center text-center gap-md pt-sm">
+        <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-soft-sage shadow-sm bg-sage-tint">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9bYpyC6dMA1oN5w-ahzpWoBCgXqc_QyES3DI18uCRXtgNtrF4EHKsM7nq9KWw0MUaUnwocfljofSJ1mjWUUYVcxdMESnBPoovwsqTkzPhHzndZOGK6ZiDTURkpvW5GFl0pRBUSNwM-NfX2oO8Azw683Cuq8Y1oH2MNwyUrYH5YcRq6IWDxpUp4pq4jkkBamrCr-uKuzCqjn5HxJtx-D05qxH8mcRVAHbou5uaFks8jVDrDsQ" alt="Alex Morgan" class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Alex Morgan
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+            Hyderabad, India · alex.morgan@medinest.in
+          </p>
+        </div>
+      </header>
+
+      <!-- Settings Rows -->
+      <section class="rounded-lg bg-surface-card border border-border-subtle divide-y divide-border-subtle overflow-hidden" aria-label="Account settings">
+        <a href="../12-patient-profile/PatientProfile.html" class="flex items-center justify-between p-lg hover:bg-surface transition-colors">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">person</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Personal Information</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-text-secondary">chevron_right</span>
+        </a>
+
+        <a href="../09-my-appointments/MyAppointments.html" class="flex items-center justify-between p-lg hover:bg-surface transition-colors">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">My Appointments</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-text-secondary">chevron_right</span>
+        </a>
+
+        <a href="../12-patient-profile/PatientProfile.html" class="flex items-center justify-between p-lg hover:bg-surface transition-colors">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-pale-cream text-on-pale-cream flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">notifications</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Notifications</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-text-secondary">chevron_right</span>
+        </a>
+
+        <a href="../12-patient-profile/PatientProfile.html" class="flex items-center justify-between p-lg hover:bg-surface transition-colors">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">help</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Help &amp; Support</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-text-secondary">chevron_right</span>
+        </a>
+
+        <a href="../01-splash/Splash.html" class="flex items-center justify-between p-lg hover:bg-surface transition-colors">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-pale-cream text-on-pale-cream flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">info</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">About MediNest</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-text-secondary">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Provider Flow Entry -->
+      <section class="rounded-lg bg-sage-tint border border-border-subtle p-lg flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sage-tint">Provider View</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Manage Doctor Availability</h2>
+        </div>
+        <a href="../11-provider-availability/ProviderAvailability.html" class="rounded-full bg-primary-cta text-on-primary-cta px-lg py-sm shrink-0 transition-transform duration-press-feedback active:scale-95">
+          <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">Open</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Floating Dark Pill Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-lg left-1/2 -translate-x-1/2 w-[350px] z-30">
+      <div class="rounded-full bg-primary-cta p-xs flex items-center justify-between shadow-lg">
+        <a href="../02-home/Home.html" aria-label="Home" class="flex items-center justify-center rounded-full text-on-primary-cta/75 hover:text-on-primary-cta px-md py-sm">
+          <span class="material-symbols-outlined text-[22px]">home</span>
+        </a>
+        <a href="../03-explore-hospitals/ExploreHospitals.html" aria-label="Explore" class="flex items-center justify-center rounded-full text-on-primary-cta/75 hover:text-on-primary-cta px-md py-sm">
+          <span class="material-symbols-outlined text-[22px]">explore</span>
+        </a>
+        <a href="../09-my-appointments/MyAppointments.html" aria-label="Appointments" class="flex items-center justify-center rounded-full text-on-primary-cta/75 hover:text-on-primary-cta px-md py-sm">
+          <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+        </a>
+        <a href="../12-patient-profile/PatientProfile.html" aria-current="page" class="flex items-center gap-xs rounded-full bg-surface-card text-on-surface-card px-lg py-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediNest — Splash Screen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-sage': '#7D9670',
+        'on-deep-sage': '#171C17',
+        'soft-sage': '#A2B990',
+        'on-soft-sage': '#171C17',
+        'sage-deep': '#4D6543',
+        'on-sage-deep': '#FFFFFF',
+        'sage-tint': '#EEF2E6',
+        'on-sage-tint': '#364D2D',
+        'pastel-lemon': '#F3F29A',
+        'on-pastel-lemon': '#171C17',
+        'pale-cream': '#FAF9C9',
+        'on-pale-cream': '#171C17',
+        'primary-cta': '#171C17',
+        'on-primary-cta': '#FFFFFF',
+        'surface': '#F8F9F5',
+        'on-surface': '#171C17',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#171C17',
+        'text-secondary': '#60685C',
+        'border-subtle': '#E5E9DF',
+        'disabled': '#DDE2D8',
+        'on-disabled': '#5F665B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press-feedback': '120ms',
+        'screen-enter': '260ms',
+        'sheet-enter': '300ms',
+      },
+      transitionDelay: {
+        'press-feedback': '0ms',
+        'screen-enter': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-feedback': 'ease-out',
+        'screen-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes logoScaleIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes textRiseIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-logo {
+      animation: logoScaleIn 650ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .animate-brand {
+      opacity: 0;
+      animation: textRiseIn 550ms cubic-bezier(0.2, 0, 0, 1) 200ms forwards;
+    }
+    .animate-tagline {
+      opacity: 0;
+      animation: textRiseIn 550ms cubic-bezier(0.2, 0, 0, 1) 340ms forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-logo, .animate-brand, .animate-tagline {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto bg-pale-cream/60 flex flex-col items-center justify-between px-xl py-3xl relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Subtle organic decorative sage aura -->
+    <div aria-hidden="true" class="w-72 h-72 rounded-full bg-soft-sage/20 absolute -top-20 -right-20 pointer-events-none"></div>
+    <div aria-hidden="true" class="w-64 h-64 rounded-full bg-pastel-lemon/35 absolute -bottom-24 -left-16 pointer-events-none"></div>
+
+    <div class="h-12" aria-hidden="true"></div>
+
+    <!-- Center Brand Mark -->
+    <a href="../02-home/Home.html" class="flex flex-col items-center text-center gap-lg z-10 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-sage rounded-lg p-sm">
+      <div class="animate-logo w-24 h-24 rounded-xl bg-surface-card border border-border-subtle shadow-sm flex items-center justify-center transition-transform duration-press-feedback group-active:scale-95">
+        <!-- Custom MediNest Symbol: Caring leaf + subtle medical cross -->
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MediNest logo">
+          <rect x="6" y="6" width="44" height="44" rx="16" fill="#EEF2E6"></rect>
+          <path d="M28 14C21.5 14 16 19.5 16 26.5C16 34.5 23.5 40 28 42C32.5 40 40 34.5 40 26.5C40 19.5 34.5 14 28 14Z" fill="#A2B990" fill-opacity="0.45"></path>
+          <path d="M28 16C28 16 20 20.5 20 27.5C20 33 24 37.5 28 39.5C32 37.5 36 33 36 27.5C36 20.5 28 16 28 16Z" stroke="#4D6543" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M28 22V32M23 27H33" stroke="#171C17" stroke-width="2.4" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <div class="flex flex-col items-center gap-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="animate-brand font-display text-display-lg-mobile text-on-surface tracking-tight">
+          MediNest
+        </h1>
+        <p data-design-text-token="body-md" class="animate-tagline font-body text-body-md text-text-secondary">
+          Better care, closer to you.
+        </p>
+      </div>
+    </a>
+
+    <!-- Subtle bottom entry action -->
+    <div class="w-full flex flex-col items-center gap-md z-10 animate-tagline">
+      <a href="../02-home/Home.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center rounded-full bg-primary-cta text-on-primary-cta py-lg px-2xl transition-transform duration-press-feedback ease-press-feedback active:scale-95 hover:opacity-90">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Get Started</span>
+      </a>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">
+        Trusted hospitals &amp; specialists
+      </span>
+    </div>
+  </main>
+
+
+</body></html>

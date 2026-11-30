@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediNest — Doctor Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-sage': '#7D9670',
+        'on-deep-sage': '#171C17',
+        'soft-sage': '#A2B990',
+        'on-soft-sage': '#171C17',
+        'sage-deep': '#4D6543',
+        'on-sage-deep': '#FFFFFF',
+        'sage-tint': '#EEF2E6',
+        'on-sage-tint': '#364D2D',
+        'pastel-lemon': '#F3F29A',
+        'on-pastel-lemon': '#171C17',
+        'pale-cream': '#FAF9C9',
+        'on-pale-cream': '#171C17',
+        'primary-cta': '#171C17',
+        'on-primary-cta': '#FFFFFF',
+        'surface': '#F8F9F5',
+        'on-surface': '#171C17',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#171C17',
+        'text-secondary': '#60685C',
+        'border-subtle': '#E5E9DF',
+        'disabled': '#DDE2D8',
+        'on-disabled': '#5F665B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press-feedback': '120ms',
+        'screen-enter': '260ms',
+        'sheet-enter': '300ms',
+      },
+      transitionDelay: {
+        'press-feedback': '0ms',
+        'screen-enter': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-feedback': 'ease-out',
+        'screen-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-3xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Soft Sage Hero Section -->
+    <section class="bg-soft-sage/55 px-xl pt-2xl pb-2xl rounded-b-xl relative overflow-hidden">
+      <!-- Subtle layered organic circles -->
+      <div aria-hidden="true" class="w-48 h-48 rounded-full bg-deep-sage/20 absolute -top-12 -right-10 pointer-events-none"></div>
+      <div aria-hidden="true" class="w-36 h-36 rounded-full bg-pastel-lemon/30 absolute bottom-0 -left-10 pointer-events-none"></div>
+
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between mb-lg relative z-10">
+        <a href="../04-hospital-details/HospitalDetails.html" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-card/85 text-on-surface border border-border-subtle flex items-center justify-center transition-transform duration-press-feedback active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <button id="doc-fav-btn" type="button" aria-label="Save doctor" aria-pressed="false" class="w-10 h-10 rounded-full bg-surface-card/85 text-on-surface border border-border-subtle flex items-center justify-center transition-transform duration-press-feedback active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">favorite</span>
+        </button>
+      </div>
+
+      <!-- Left Info + Right Portrait -->
+      <div class="flex items-end justify-between gap-md relative z-10">
+        <div class="flex flex-col gap-sm pb-sm max-w-[180px]">
+          <span data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-sage-tint">
+            Cardiologist
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface leading-tight">
+            Dr. Arjun Mehta
+          </h1>
+          <div class="pt-xs">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">₹800</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface/75"> / consultation</span>
+          </div>
+        </div>
+
+        <div class="w-36 h-44 rounded-lg overflow-hidden border border-surface-card/70 shadow-sm shrink-0 bg-sage-tint">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbRJl2ifvA4NpbnkiPRabyGOKLunNG9ZKEm4lsAFiUNOz_NNzULfzJg0xT3HwZDaEwEDcRfj7oTH54a8JhSz9nVUgmbVLnUl4izQecfjwiUZh8BUVmCCJb6W467Y5H2wu9F6ns62WPGcd1ZgG0_t5tkUPxMqZXxPP1vhARr07erH9BykNxPPvgQXA7rbA_95ymlpy65E8Dy_hSA79GGUHB1HAMoGgkG_2gbj-fQuDUVi9oKzg" alt="Dr. Arjun Mehta" class="w-full h-full object-cover object-top">
+        </div>
+      </div>
+
+      <!-- Floating Stat Cards -->
+      <div class="grid grid-cols-2 gap-md mt-lg relative z-10">
+        <div class="rounded-md bg-surface-card/90 border border-border-subtle p-md flex items-center justify-between gap-sm">
+          <div>
+            <span data-design-text-token="title-lg" class="block font-title text-title-lg text-on-surface tabular-nums">12+ Years</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Experience</span>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+          </span>
+        </div>
+        <div class="rounded-md bg-surface-card/90 border border-border-subtle p-md flex items-center justify-between gap-sm">
+          <div>
+            <span data-design-text-token="title-lg" class="block font-title text-title-lg text-on-surface tabular-nums">5K+</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Patients Treated</span>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-pale-cream text-on-pale-cream flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">groups</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <main class="flex-1 flex flex-col gap-xl px-xl pt-xl pb-24">
+      <!-- Rating & Affiliation -->
+      <section class="rounded-lg bg-surface-card border border-border-subtle p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-xs rounded-full bg-pastel-lemon px-md py-xs">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md font-semibold tabular-nums">4.9 (420 reviews)</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint font-semibold">MD, DM Cardiology</span>
+        </div>
+        <div class="flex flex-col gap-sm pt-xs border-t border-border-subtle">
+          <div class="flex items-center gap-sm text-on-surface">
+            <span class="material-symbols-outlined text-[18px] text-on-sage-tint" aria-hidden="true">local_hospital</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md font-medium">Apollo Hospitals, Jubilee Hills</span>
+          </div>
+          <div class="flex items-center gap-sm text-text-secondary">
+            <span class="material-symbols-outlined text-[18px] text-on-sage-tint" aria-hidden="true">translate</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Speaks English, Hindi, Telugu</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Doctor -->
+      <section class="flex flex-col gap-xs">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">About doctor</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+          Senior interventional cardiologist specializing in preventive heart care, echocardiography, and hypertension management with a calm, patient-first approach.
+        </p>
+      </section>
+
+      <!-- Date Preview -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Next available</h2>
+          <a href="../06-select-date-time/SelectDateTime.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-sage-tint font-semibold">Full schedule</a>
+        </div>
+        <div class="grid grid-cols-5 gap-sm">
+          <button type="button" class="rounded-md bg-deep-sage text-on-deep-sage py-md flex flex-col items-center gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Thu</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">14</span>
+          </button>
+          <button type="button" class="rounded-md bg-surface-card border border-border-subtle text-on-surface py-md flex flex-col items-center gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Fri</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">15</span>
+          </button>
+          <button type="button" class="rounded-md bg-surface-card border border-border-subtle text-on-surface py-md flex flex-col items-center gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Sat</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">16</span>
+          </button>
+          <button type="button" disabled class="rounded-md bg-disabled text-on-disabled py-md flex flex-col items-center gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sun</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">17</span>
+          </button>
+          <button type="button" class="rounded-md bg-surface-card border border-border-subtle text-on-surface py-md flex flex-col items-center gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Mon</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">18</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-sm">
+          <span class="rounded-full bg-sage-tint text-on-sage-tint px-md py-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md font-semibold tabular-nums">09:30 AM</span>
+          </span>
+          <span class="rounded-full bg-surface-card border border-border-subtle text-on-surface px-md py-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">10:00 AM</span>
+          </span>
+          <span class="rounded-full bg-surface-card border border-border-subtle text-on-surface px-md py-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">02:30 PM</span>
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface/95 border-t border-border-subtle px-xl py-lg z-30">
+      <a href="../06-select-date-time/SelectDateTime.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center rounded-full bg-primary-cta text-on-primary-cta py-lg px-2xl transition-transform duration-press-feedback active:scale-95">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Book Appointment</span>
+      </a>
+    </div>
+  </div>
+  <script>
+    const btn = document.getElementById('doc-fav-btn');
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', !p);
+      btn.querySelector('.material-symbols-outlined').style.fontVariationSettings = !p ? "'FILL' 1" : "'FILL' 0";
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediNest — Manage Availability</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-sage': '#7D9670',
+        'on-deep-sage': '#171C17',
+        'soft-sage': '#A2B990',
+        'on-soft-sage': '#171C17',
+        'sage-deep': '#4D6543',
+        'on-sage-deep': '#FFFFFF',
+        'sage-tint': '#EEF2E6',
+        'on-sage-tint': '#364D2D',
+        'pastel-lemon': '#F3F29A',
+        'on-pastel-lemon': '#171C17',
+        'pale-cream': '#FAF9C9',
+        'on-pale-cream': '#171C17',
+        'primary-cta': '#171C17',
+        'on-primary-cta': '#FFFFFF',
+        'surface': '#F8F9F5',
+        'on-surface': '#171C17',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#171C17',
+        'text-secondary': '#60685C',
+        'border-subtle': '#E5E9DF',
+        'disabled': '#DDE2D8',
+        'on-disabled': '#5F665B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press-feedback': '120ms',
+        'screen-enter': '260ms',
+        'sheet-enter': '300ms',
+      },
+      transitionDelay: {
+        'press-feedback': '0ms',
+        'screen-enter': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-feedback': 'ease-out',
+        'screen-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex-1 flex flex-col gap-xl px-xl pt-2xl">
+
+      <!-- Header -->
+      <header class="flex items-start gap-md">
+        <a href="../12-patient-profile/PatientProfile.html" aria-label="Back to profile" class="w-10 h-10 rounded-full bg-surface-card border border-border-subtle flex items-center justify-center shrink-0 mt-xs transition-transform duration-press-feedback active:scale-95">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Manage Availability
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+            Set the times you&#39;re available for appointments.
+          </p>
+        </div>
+      </header>
+
+      <!-- Provider Profile Card -->
+      <section class="rounded-lg bg-surface-card border border-border-subtle p-md flex items-center gap-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbRJl2ifvA4NpbnkiPRabyGOKLunNG9ZKEm4lsAFiUNOz_NNzULfzJg0xT3HwZDaEwEDcRfj7oTH54a8JhSz9nVUgmbVLnUl4izQecfjwiUZh8BUVmCCJb6W467Y5H2wu9F6ns62WPGcd1ZgG0_t5tkUPxMqZXxPP1vhARr07erH9BykNxPPvgQXA7rbA_95ymlpy65E8Dy_hSA79GGUHB1HAMoGgkG_2gbj-fQuDUVi9oKzg" alt="Dr. Arjun Mehta" class="w-14 h-14 rounded-full object-cover object-top bg-sage-tint shrink-0">
+        <div class="min-w-0 flex-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Dr. Arjun Mehta</h2>
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary truncate">Cardiologist · Apollo Hospitals</p>
+        </div>
+        <span class="rounded-full bg-sage-tint text-on-sage-tint px-sm py-xs shrink-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Provider</span>
+        </span>
+      </section>
+
+      <!-- Date Selector -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">May 2026</h2>
+          <div class="flex items-center gap-xs">
+            <button type="button" aria-label="Previous month" class="w-8 h-8 rounded-full bg-surface-card border border-border-subtle flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+            </button>
+            <button type="button" aria-label="Next month" class="w-8 h-8 rounded-full bg-surface-card border border-border-subtle flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar -mx-xl px-xl">
+          <button type="button" data-day="2026-05-14" class="prov-date shrink-0 w-16 rounded-md bg-deep-sage text-on-deep-sage py-md flex flex-col items-center gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Thu</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">14</span>
+          </button>
+          <button type="button" data-day="2026-05-15" class="prov-date shrink-0 w-16 rounded-md bg-surface-card border border-border-subtle text-on-surface py-md flex flex-col items-center gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Fri</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">15</span>
+          </button>
+          <button type="button" data-day="2026-05-16" class="prov-date shrink-0 w-16 rounded-md bg-surface-card border border-border-subtle text-on-surface py-md flex flex-col items-center gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Sat</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">16</span>
+          </button>
+          <button type="button" data-day="2026-05-17" class="prov-date shrink-0 w-16 rounded-md bg-surface-card border border-border-subtle text-on-surface py-md flex flex-col items-center gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Sun</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">17</span>
+          </button>
+          <button type="button" data-day="2026-05-18" class="prov-date shrink-0 w-16 rounded-md bg-surface-card border border-border-subtle text-on-surface py-md flex flex-col items-center gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Mon</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">18</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Availability Overview Card -->
+      <section class="rounded-lg bg-sage-tint border border-border-subtle p-lg flex items-center justify-between">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint font-semibold">Available slots</span>
+          <span id="selected-date-label" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Thu, 14 May 2026</span>
+        </div>
+        <div class="rounded-full bg-surface-card px-lg py-sm border border-border-subtle">
+          <span id="slot-count" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">3 slots</span>
+        </div>
+      </section>
+
+      <!-- Saved Time Slots List -->
+      <section id="slots-container" class="flex flex-col gap-md" aria-label="Saved time slots">
+        <!-- Populated by script -->
+      </section>
+    </main>
+
+    <!-- Sticky Add Time Slot Button -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface/95 border-t border-border-subtle px-xl py-lg z-30">
+      <button id="open-add-sheet" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-sm rounded-full bg-primary-cta text-on-primary-cta py-lg px-2xl transition-transform duration-press-feedback active:scale-95">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Add Time Slot</span>
+      </button>
+    </div>
+
+    <!-- Add Time Slot Bottom Sheet -->
+    <div id="add-sheet-backdrop" class="hidden fixed inset-0 bg-on-surface/40 z-40 flex items-end justify-center">
+      <div role="dialog" aria-modal="true" aria-labelledby="add-slot-title" class="w-full max-w-[390px] rounded-t-xl bg-surface-card p-2xl flex flex-col gap-lg">
+        <div class="w-10 h-1 rounded-full bg-border-subtle mx-auto"></div>
+        <h2 id="add-slot-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Add Time Slot</h2>
+
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Start time</span>
+            <select id="start-time" class="rounded-md border border-border-subtle bg-surface px-md py-sm font-body text-body-md text-on-surface focus:ring-deep-sage focus:border-deep-sage">
+              <option value>Select</option>
+              <option value="540">09:00 AM</option>
+              <option value="570">09:30 AM</option>
+              <option value="600">10:00 AM</option>
+              <option value="630">10:30 AM</option>
+              <option value="840">02:00 PM</option>
+              <option value="870">02:30 PM</option>
+              <option value="900">03:00 PM</option>
+              <option value="1020">05:00 PM</option>
+              <option value="1050">05:30 PM</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">End time</span>
+            <select id="end-time" class="rounded-md border border-border-subtle bg-surface px-md py-sm font-body text-body-md text-on-surface focus:ring-deep-sage focus:border-deep-sage">
+              <option value>Select</option>
+              <option value="570">09:30 AM</option>
+              <option value="600">10:00 AM</option>
+              <option value="630">10:30 AM</option>
+              <option value="660">11:00 AM</option>
+              <option value="870">02:30 PM</option>
+              <option value="900">03:00 PM</option>
+              <option value="930">03:30 PM</option>
+              <option value="1050">05:30 PM</option>
+              <option value="1080">06:00 PM</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="slot-error" class="hidden rounded-md bg-error-container text-on-error-container px-md py-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md font-medium"></span>
+        </div>
+
+        <div class="flex items-center gap-sm pt-xs">
+          <button id="cancel-slot-btn" type="button" class="flex-1 rounded-full bg-surface text-on-surface border border-border-subtle py-md px-lg">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Cancel</span>
+          </button>
+          <button id="save-slot-btn" type="button" class="flex-1 rounded-full bg-primary-cta text-on-primary-cta py-md px-lg">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Save Slot</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dateLabels = {
+      '2026-05-14': 'Thu, 14 May 2026',
+      '2026-05-15': 'Fri, 15 May 2026',
+      '2026-05-16': 'Sat, 16 May 2026',
+      '2026-05-17': 'Sun, 17 May 2026',
+      '2026-05-18': 'Mon, 18 May 2026'
+    };
+    const state = {
+      selectedDay: '2026-05-14',
+      slots: {
+        '2026-05-14': [
+          { start: 540, end: 570 },
+          { start: 600, end: 630 },
+          { start: 840, end: 870 }
+        ],
+        '2026-05-15': [
+          { start: 570, end: 600 },
+          { start: 900, end: 930 }
+        ],
+        '2026-05-16': [],
+        '2026-05-17': [],
+        '2026-05-18': [{ start: 600, end: 630 }]
+      }
+    };
+
+    const fmt = (mins) => {
+      const h24 = Math.floor(mins / 60);
+      const m = mins % 60;
+      const period = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = ((h24 + 11) % 12) + 1;
+      return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${period}`;
+    };
+
+    const container = document.getElementById('slots-container');
+    const countEl = document.getElementById('slot-count');
+    const dateLabelEl = document.getElementById('selected-date-label');
+    const backdrop = document.getElementById('add-sheet-backdrop');
+    const errorEl = document.getElementById('slot-error');
+
+    const render = () => {
+      const list = (state.slots[state.selectedDay] || []).sort((a, b) => a.start - b.start);
+      dateLabelEl.textContent = dateLabels[state.selectedDay];
+      countEl.textContent = `${list.length} ${list.length === 1 ? 'slot' : 'slots'}`;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-lg bg-pale-cream border border-border-subtle p-2xl flex flex-col items-center text-center gap-md">
+            <span class="w-12 h-12 rounded-full bg-surface-card text-on-sage-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]">schedule</span>
+            </span>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-pale-cream">No availability added yet.</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-pale-cream/80 text-pretty">Add your first time slot to start accepting appointments.</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((s, idx) => `
+        <div class="rounded-lg bg-surface-card border border-border-subtle px-lg py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">schedule</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">${fmt(s.start)} – ${fmt(s.end)}</span>
+          </div>
+          <button type="button" data-idx="${idx}" aria-label="Remove time slot" class="remove-slot w-9 h-9 rounded-full bg-surface text-text-secondary hover:text-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">delete</span>
+          </button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.remove-slot').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.slots[state.selectedDay].splice(Number(btn.dataset.idx), 1);
+          render();
+        });
+      });
+    };
+
+    document.querySelectorAll('.prov-date').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedDay = btn.dataset.day;
+        document.querySelectorAll('.prov-date').forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'prov-date shrink-0 w-16 rounded-md bg-deep-sage text-on-deep-sage py-md flex flex-col items-center gap-xs'
+            : 'prov-date shrink-0 w-16 rounded-md bg-surface-card border border-border-subtle text-on-surface py-md flex flex-col items-center gap-xs';
+        });
+        render();
+      });
+    });
+
+    const showError = (msg) => {
+      errorEl.querySelector('span').textContent = msg;
+      errorEl.classList.remove('hidden');
+    };
+
+    document.getElementById('open-add-sheet').addEventListener('click', () => {
+      errorEl.classList.add('hidden');
+      backdrop.classList.remove('hidden');
+    });
+    document.getElementById('cancel-slot-btn').addEventListener('click', () => backdrop.classList.add('hidden'));
+
+    document.getElementById('save-slot-btn').addEventListener('click', () => {
+      const start = Number(document.getElementById('start-time').value);
+      const end = Number(document.getElementById('end-time').value);
+      if (!start || !end) return showError('Please select both a start and end time.');
+      if (end <= start) return showError('End time must be after start time.');
+      const existing = state.slots[state.selectedDay] || [];
+      if (existing.some(s => s.start === start && s.end === end)) return showError('This time slot already exists.');
+      if (existing.some(s => start < s.end && end > s.start)) return showError('This slot overlaps with an existing time slot.');
+      existing.push({ start, end });
+      state.slots[state.selectedDay] = existing;
+      backdrop.classList.add('hidden');
+      render();
+    });
+
+    render();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediNest — Explore Hospitals</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-sage': '#7D9670',
+        'on-deep-sage': '#171C17',
+        'soft-sage': '#A2B990',
+        'on-soft-sage': '#171C17',
+        'sage-deep': '#4D6543',
+        'on-sage-deep': '#FFFFFF',
+        'sage-tint': '#EEF2E6',
+        'on-sage-tint': '#364D2D',
+        'pastel-lemon': '#F3F29A',
+        'on-pastel-lemon': '#171C17',
+        'pale-cream': '#FAF9C9',
+        'on-pale-cream': '#171C17',
+        'primary-cta': '#171C17',
+        'on-primary-cta': '#FFFFFF',
+        'surface': '#F8F9F5',
+        'on-surface': '#171C17',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#171C17',
+        'text-secondary': '#60685C',
+        'border-subtle': '#E5E9DF',
+        'disabled': '#DDE2D8',
+        'on-disabled': '#5F665B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press-feedback': '120ms',
+        'screen-enter': '260ms',
+        'sheet-enter': '300ms',
+      },
+      transitionDelay: {
+        'press-feedback': '0ms',
+        'screen-enter': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-feedback': 'ease-out',
+        'screen-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-3xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex-1 flex flex-col gap-xl px-xl pt-2xl pb-3xl">
+
+      <!-- Heading -->
+      <header class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+          Find your hospital
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+          Quality care, thoughtfully selected.
+        </p>
+      </header>
+
+      <!-- Search & Filter -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="w-full flex items-center gap-sm rounded-full bg-surface-card border border-border-subtle px-lg py-sm shadow-sm">
+        <span class="material-symbols-outlined text-text-secondary text-[20px] shrink-0" aria-hidden="true">search</span>
+        <input id="hospital-search" type="search" aria-label="Search hospitals by name or neighbourhood" placeholder="Search hospitals or neighbourhoods..." class="flex-1 bg-transparent border-none focus:ring-0 p-0 font-body text-body-md text-on-surface placeholder:text-text-secondary">
+        <button type="button" aria-label="Filter hospitals" class="w-9 h-9 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]">tune</span>
+        </button>
+      </form>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-sm overflow-x-auto no-scrollbar -mx-xl px-xl" role="group" aria-label="Hospital filters">
+        <button data-filter="all" aria-pressed="true" type="button" class="filter-chip shrink-0 rounded-full bg-deep-sage text-on-deep-sage px-lg py-sm font-semibold transition-colors duration-press-feedback">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">All</span>
+        </button>
+        <button data-filter="nearby" aria-pressed="false" type="button" class="filter-chip shrink-0 rounded-full bg-surface-card text-on-surface border border-border-subtle px-lg py-sm transition-colors duration-press-feedback">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Nearby</span>
+        </button>
+        <button data-filter="top-rated" aria-pressed="false" type="button" class="filter-chip shrink-0 rounded-full bg-surface-card text-on-surface border border-border-subtle px-lg py-sm transition-colors duration-press-feedback">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Top Rated</span>
+        </button>
+        <button data-filter="multi" aria-pressed="false" type="button" class="filter-chip shrink-0 rounded-full bg-surface-card text-on-surface border border-border-subtle px-lg py-sm transition-colors duration-press-feedback">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Multi-specialty</span>
+        </button>
+      </div>
+
+      <!-- Hospital Cards List -->
+      <section class="flex flex-col gap-lg mb-lg" aria-label="Hospitals list">
+
+        <!-- Apollo Hospitals -->
+        <a href="../04-hospital-details/HospitalDetails.html" data-tags="all nearby top-rated multi" class="hospital-card block rounded-lg bg-surface-card border border-border-subtle overflow-hidden transition-transform duration-press-feedback active:scale-[0.98]">
+          <div class="relative h-40 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8rPUB-36ZNo0GOKyT5k1SUAsOJ4M4hwglpZa82bZi3mADRXHCPP30goO3xielCvoO30J064pz0Z5D8za-pc54EBx1ef0vzo671m9dD3HgFs3WkQf1sqyxDyu4hAEuL4mEz-tjy_qZy0tKJXA7MNlJ2LnNfPuKiDGu_7ujaVPXxT878HU8gLj4CTA1kmDyiIDbMBQ16YL57vAJGmIVk4Df22UrHcjozaRfQYcjI9CSUDs8qHMMfiWS" alt="Apollo Hospitals" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md rounded-full bg-pastel-lemon text-on-pastel-lemon px-md py-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Top Rated</span>
+            </span>
+          </div>
+          <div class="p-lg flex items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Apollo Hospitals</h2>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary truncate">Jubilee Hills, Hyderabad · 2.4 km</p>
+              <div class="flex flex-wrap items-center gap-sm pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-semibold tabular-nums">★ 4.9 (1.2k)</span>
+                <span class="text-text-secondary">·</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint font-medium">Cardiology, Ortho · 24 Doctors</span>
+              </div>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Yashoda Hospitals -->
+        <a href="../04-hospital-details/HospitalDetails.html" data-tags="all nearby multi" class="hospital-card block rounded-lg bg-surface-card border border-border-subtle overflow-hidden transition-transform duration-press-feedback active:scale-[0.98]">
+          <div class="relative h-40 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAK18E8QlT8pA6HF8XCwrSigGiqKzxYNxdfSzG7DRZlNlGSU7g9tgfB974CzKnFR5y4dV_NE-TmlqPVxDGMRug7Tk_S-G5XmwPEG15IJ7-zHCqpR3rrC4jelXbis1ixIuluOZ08UAt4xQWgI6dyFpUd67FcpNW2yJi0V86S2p022MnzgXneMnoRYQNwpKrd4pCGe69oBsZw4xwc26HI_8T2fEGImvrNLriAZALfp1-plwEaGDjZikpC0A" alt="Yashoda Hospitals" class="w-full h-full object-cover">
+          </div>
+          <div class="p-lg flex items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Yashoda Hospitals</h2>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary truncate">Somajiguda, Hyderabad · 3.8 km</p>
+              <div class="flex flex-wrap items-center gap-sm pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-semibold tabular-nums">★ 4.8 (940)</span>
+                <span class="text-text-secondary">·</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint font-medium">Dermatology, Neuro · 18 Doctors</span>
+              </div>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- KIMS Hospitals -->
+        <a href="../04-hospital-details/HospitalDetails.html" data-tags="all top-rated multi" class="hospital-card block rounded-lg bg-surface-card border border-border-subtle overflow-hidden transition-transform duration-press-feedback active:scale-[0.98]">
+          <div class="relative h-40 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeJpDH1SnC521mPm2RUUP72ib1-kUq7sLilww2gxcOd_3P_4SZ0ktbcVUthiRIVwlQ0JP6HHKdlPzbyXg7Y_fEDxV-T9q4-1OOtDQfxpIeeIc4iiFA2G5bATaheyh4_qxpuLA4Rr2M_3WI5qhkj0GwgXXF84tWj9bURy7im2CC8Ii_siSBVuTAwwdPkY6z2Y_kO3OZPBidJPgTG81Ge2J-2wu_MWBXlNJtDSHKzRiEeZzCTXw" alt="KIMS Hospitals" class="w-full h-full object-cover">
+          </div>
+          <div class="p-lg flex items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">KIMS Hospitals</h2>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary truncate">Secunderabad, Hyderabad · 5.1 km</p>
+              <div class="flex flex-wrap items-center gap-sm pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-semibold tabular-nums">★ 4.7 (860)</span>
+                <span class="text-text-secondary">·</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint font-medium">Neurology, Dental · 22 Doctors</span>
+              </div>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Aster Prime Hospital -->
+        <a href="../04-hospital-details/HospitalDetails.html" data-tags="all nearby" class="hospital-card block rounded-lg bg-surface-card border border-border-subtle overflow-hidden transition-transform duration-press-feedback active:scale-[0.98]">
+          <div class="relative h-40 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRJPJz73riBiJkg1yOvKr0eavSAgUXlDZBmO7a4-rgHOAb5aGFa9Xhf8Y6ztxcaLjYHWX4QRNie2QzBTNtLLNwHRypTWhl0EcM-1J8q_d4YBRBF8gncx7LlaWdHRlk7MaaIorxcWFopAQnmCo6fObXsrbgYy6qq0tGygy63sK341K3fy_niHMLzL7jToUJrrC3u6G-YbHDO9C00wqYqfR82SRnxPm6SYazvzCq63j7byHYYqqUQA" alt="Aster Prime Hospital" class="w-full h-full object-cover">
+          </div>
+          <div class="p-lg flex items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Aster Prime Hospital</h2>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary truncate">Ameerpet, Hyderabad · 4.2 km</p>
+              <div class="flex flex-wrap items-center gap-sm pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-semibold tabular-nums">★ 4.8 (620)</span>
+                <span class="text-text-secondary">·</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint font-medium">General Med, Ortho · 14 Doctors</span>
+              </div>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+      </section>
+    </main>
+
+    <!-- Floating Dark Pill Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-lg left-1/2 -translate-x-1/2 w-[350px] z-30">
+      <div class="rounded-full bg-primary-cta p-xs flex items-center justify-between shadow-lg">
+        <a href="../02-home/Home.html" aria-label="Home" class="flex items-center justify-center rounded-full text-on-primary-cta/75 hover:text-on-primary-cta px-md py-sm">
+          <span class="material-symbols-outlined text-[22px]">home</span>
+        </a>
+        <a href="../03-explore-hospitals/ExploreHospitals.html" aria-current="page" class="flex items-center gap-xs rounded-full bg-surface-card text-on-surface-card px-lg py-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">explore</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md font-semibold">Explore</span>
+        </a>
+        <a href="../09-my-appointments/MyAppointments.html" aria-label="Appointments" class="flex items-center justify-center rounded-full text-on-primary-cta/75 hover:text-on-primary-cta px-md py-sm">
+          <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+        </a>
+        <a href="../12-patient-profile/PatientProfile.html" aria-label="Profile" class="flex items-center justify-center rounded-full text-on-primary-cta/75 hover:text-on-primary-cta px-md py-sm">
+          <span class="material-symbols-outlined text-[22px]">person</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.hospital-card');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter;
+        chips.forEach(c => {
+          const active = c === chip;
+          c.setAttribute('aria-pressed', active);
+          c.className = active
+            ? 'filter-chip shrink-0 rounded-full bg-deep-sage text-on-deep-sage px-lg py-sm font-semibold transition-colors duration-press-feedback'
+            : 'filter-chip shrink-0 rounded-full bg-surface-card text-on-surface border border-border-subtle px-lg py-sm transition-colors duration-press-feedback';
+        });
+        cards.forEach(card => {
+          const tags = card.dataset.tags || '';
+          card.style.display = (filter === 'all' || tags.includes(filter)) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

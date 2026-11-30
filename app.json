@@ -1,18 +1,19 @@
 {
   "expo": {
-    "name": "tokenbuddy-expo-seed-957e46e6-19f7-418b-adb4-b5fd46c5f29e",
-    "slug": "tokenbuddy-expo-seed-957e46e6-19f7-418b-adb4-b5fd46c5f29e",
+    "name": "TokenBuddy",
+    "slug": "tokenbuddy",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "tokenbuddyexposeed957e46e619f7418badb4b5fd46c5f29e",
-    "userInterfaceStyle": "automatic",
+    "scheme": "tokenbuddy",
+    "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "package": "com.tokenbuddy.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#EEF2E6",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -31,9 +32,10 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#F8F9F5"
         }
-      ]
+      ],
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true
