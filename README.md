@@ -10,8 +10,9 @@ All hospitals, doctors, patients, appointment records, and schedules are
 mocked. Changes are held in React state for the current app session only;
 there is no backend or persistent storage.
 
-Mock photo drop folder: `assets/mockdata/images/`. See its README for the
-image checklist and source locations to update when adding local files.
+Mock photos are bundled in `assets/mockdata/images/`; the existing Johnson
+Oduri avatar is unchanged. See that folder's README for image sources and
+instructions for adding more local files.
 
 ## Run
 

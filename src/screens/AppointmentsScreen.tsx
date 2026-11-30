@@ -171,7 +171,7 @@ function AppointmentCard({
 
       <View style={styles.doctorRow}>
         <DataImage
-          uri={doctor.imageUrl}
+          source={doctor.imageSource}
           alt={doctor.name}
           initials={doctor.name.slice(4, 6)}
           contentPosition="top"

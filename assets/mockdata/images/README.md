@@ -1,22 +1,26 @@
-# Mock image drop folder
+# Mock image assets
 
-Add your sample images here. Suggested filenames and where they appear:
+These stock photos are bundled as visual placeholders for the fictional demo
+providers and facilities; they do not depict the named doctors or hospitals.
 
-| Filename | Image |
-| --- | --- |
-| `patient-johnson-oduri.jpg` | Patient avatar in Home and Profile |
-| `doctor-arjun-mehta.jpg` | Arjun's portrait, including Provider Availability |
-| `doctor-ananya-rao.jpg` | Ananya's portrait |
-| `doctor-meera-reddy.jpg` | Meera's portrait |
-| `doctor-vikram-nair.jpg` | Vikram's portrait |
-| `hospital-apollo.jpg` | Apollo image in Home, Explore, and Hospital Details |
-| `hospital-yashoda.jpg` | Yashoda image in Home, Explore, and Hospital Details |
-| `hospital-kims.jpg` | KIMS image in Explore and Hospital Details |
-| `hospital-aster-prime.jpg` | Aster Prime image in Explore and Hospital Details |
-| `home-featured-care.jpg` | Home screen featured-care banner |
+| Filename | Used for | Unsplash source |
+| --- | --- | --- |
+| `doctor-arjun-mehta.jpg` | Arjun's portrait and Provider Availability | [Unsplash image](https://images.unsplash.com/photo-1612349317150-e413f6a5b16d) |
+| `doctor-ananya-rao.jpg` | Ananya's portrait | [Unsplash image](https://images.unsplash.com/photo-1659353888906-adb3e0041693) |
+| `doctor-meera-reddy.jpg` | Meera's portrait | [Unsplash image](https://images.unsplash.com/photo-1673865641073-4479f93a7776) |
+| `doctor-vikram-nair.jpg` | Vikram's portrait | [Unsplash image](https://images.unsplash.com/photo-1612531385446-f7e6d131e1d0) |
+| `hospital-apollo.jpg` | Apollo listing and details | [Unsplash image](https://images.unsplash.com/photo-1764885517847-79d62138cc58) |
+| `hospital-yashoda.jpg` | Yashoda listing and details | [Unsplash image](https://images.unsplash.com/photo-1580615631392-aeb060d526e4) |
+| `hospital-kims.jpg` | KIMS listing and details | [Unsplash image](https://images.unsplash.com/photo-1777269749032-d8d458ae594d) |
+| `hospital-aster-prime.jpg` | Aster Prime listing and details | [Unsplash image](https://images.unsplash.com/photo-1771574204208-b47e2d863bc5) |
+| `home-featured-care.jpg` | Home screen featured-care banner | [Unsplash image](https://images.unsplash.com/photo-1666886573531-48d2e3c2b684) |
 
-Use square images for portraits (at least 512 × 512) and landscape images for hospitals and the featured banner (at least 1200 × 800). JPG and PNG are both fine.
+The app references these files through static `require(...)` calls in
+`src/data/mockImages.ts`. Johnson Oduri's existing avatar was intentionally
+left unchanged and remains sourced remotely from `src/data/mockProvider.ts`.
 
-The current app image data is in `src/data/mockProvider.ts`; the featured banner URL is in `src/screens/HomeScreen.tsx`. Adding files here does not automatically bundle them: Expo/Metro requires each local image to be referenced with a static `require(...)` in the app code. The screens already show initials when an image fails to load.
-
-App launcher assets are separate and already referenced from `app.json`: `assets/images/icon.png`, `splash-icon.png`, `android-icon-foreground.png`, `android-icon-background.png`, `android-icon-monochrome.png`, and `favicon.png`.
+New local images added to this folder must also be referenced with a static
+`require(...)` for Expo/Metro to bundle them. App launcher assets are separate
+and already referenced from `app.json`: `assets/images/icon.png`,
+`splash-icon.png`, `android-icon-foreground.png`, `android-icon-background.png`,
+`android-icon-monochrome.png`, and `favicon.png`.

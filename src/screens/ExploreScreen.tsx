@@ -119,7 +119,7 @@ export default function ExploreScreen() {
               style={styles.card}
             >
               <DataImage
-                uri={hospital.imageUrl}
+                source={hospital.imageSource}
                 alt={hospital.name}
                 style={styles.image}
               />

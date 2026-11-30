@@ -61,7 +61,7 @@ export default function HospitalDetailsScreen() {
       >
         <View style={styles.hero}>
           <DataImage
-            uri={hospital.imageUrl}
+            source={hospital.imageSource}
             alt={hospital.name}
             style={styles.heroImage}
           />
@@ -157,7 +157,7 @@ export default function HospitalDetailsScreen() {
                 style={styles.doctorCard}
               >
                 <DataImage
-                  uri={doctor.imageUrl}
+                  source={doctor.imageSource}
                   alt={doctor.name}
                   initials={doctor.name.slice(4, 6)}
                   contentPosition="top"

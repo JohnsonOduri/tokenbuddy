@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { CalendarDays, Plus } from 'lucide-react-native';
+import { ArrowLeft, Plus } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
 import {
   Pressable,
   ScrollView,
@@ -29,6 +30,7 @@ import { sortTimeSlots } from '@/src/utils/time';
 const DATE_WINDOW_SIZE = 5;
 
 export default function ProviderAvailabilityScreen() {
+  const router = useRouter();
   const [windowStart, setWindowStart] = useState(() => startOfDay(new Date()));
   const { availabilityByDate, addAvailabilitySlot, removeAvailabilitySlot } =
     useAppData();
@@ -44,6 +46,15 @@ export default function ProviderAvailabilityScreen() {
 
   const visibleSlots = sortTimeSlots(availabilityByDate[selectedDate] ?? []);
   const selectedDateLabel = formatDateLabel(selectedDate);
+
+  const goBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+      return;
+    }
+
+    router.replace('/(tabs)/profile');
+  };
 
   const shiftDateWindow = (amount: number) => {
     const nextStart = addDays(windowStart, amount);
@@ -70,9 +81,19 @@ export default function ProviderAvailabilityScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.header}>
-          <View style={styles.headerIcon}>
-            <CalendarDays size={20} color={colors.onSageTint} strokeWidth={1.9} />
-          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Go back from Manage Availability"
+            accessibilityHint="Returns to the previous screen."
+            hitSlop={8}
+            onPress={goBack}
+            style={({ pressed }) => [
+              styles.headerIcon,
+              pressed && styles.backButtonPressed,
+            ]}
+          >
+            <ArrowLeft size={20} color={colors.onSageTint} strokeWidth={1.9} />
+          </Pressable>
           <View style={styles.headerCopy}>
             <Text style={styles.title}>Manage Availability</Text>
             <Text style={styles.subtitle}>
@@ -162,6 +183,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: spacing.xs,
     width: 42,
+  },
+  backButtonPressed: {
+    opacity: 0.75,
   },
   headerCopy: {
     flex: 1,

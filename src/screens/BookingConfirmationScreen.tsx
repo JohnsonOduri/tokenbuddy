@@ -48,7 +48,7 @@ export default function BookingConfirmationScreen() {
         <Animated.View entering={FadeInDown.delay(180).duration(360)} style={styles.detailsCard}>
           <View style={styles.doctorRow}>
             <DataImage
-              uri={doctor.imageUrl}
+              source={doctor.imageSource}
               alt={doctor.name}
               initials={doctor.name.slice(4, 6)}
               contentPosition="top"

@@ -20,9 +20,9 @@ export function ProviderProfileCard({ provider }: ProviderProfileCardProps) {
 
   return (
     <View style={styles.card}>
-      {provider.avatarUrl ? (
+      {provider.avatarSource ? (
         <Image
-          source={{ uri: provider.avatarUrl }}
+          source={provider.avatarSource}
           style={styles.avatar}
           contentFit="cover"
           accessibilityLabel={`${provider.name} profile`}

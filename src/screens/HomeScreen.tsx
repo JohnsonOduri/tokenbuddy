@@ -30,11 +30,10 @@ import {
   hospitals,
   specialties,
 } from '@/src/data/mockProvider';
+import { mockImages } from '@/src/data/mockImages';
 import { useAppData } from '@/src/state/AppDataContext';
 import { colors, radii, spacing, typefaces } from '@/src/theme/tokens';
 
-const FEATURE_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrAeLDZVFgLLw3NBJTMJ__cSAIzBwZ4zFquHKVVzpCsy_J1UJiZndPWsdilEqAqvQjmh0g0Qu6vEGV806bRLYgXaftlu0nxlnNtwGaJ318iCFyHVt1pd3tj2aWqLKs5WGy6eZaVg4UN8r_fnrg0q0JvNlgO522cbsGRmVe4kZKj-cPA-0QIuuLP23mo-DQ4RgLd71kx0PjlstQ0CYy4Lat4crL39Un-YtbOtKwIByG2Qi3Oa';
 const HOSPITAL_SPECIALTY = ['Cardiology', 'Orthopedics', 'Neurology'];
 
 export default function HomeScreen() {
@@ -96,7 +95,7 @@ export default function HomeScreen() {
             onPress={() => router.push('/(tabs)/profile')}
           >
             <DataImage
-              uri={patient.avatarUrl}
+              source={{ uri: patient.avatarUrl }}
               alt={`${patient.name} profile`}
               initials="AM"
               style={styles.patientAvatar}
@@ -137,7 +136,7 @@ export default function HomeScreen() {
             />
           </View>
           <DataImage
-            uri={FEATURE_IMAGE}
+            source={mockImages.featuredCare}
             alt="Healthcare professional"
             style={styles.featureImage}
             contentPosition="top"
@@ -208,7 +207,7 @@ export default function HomeScreen() {
                 style={styles.hospitalCard}
               >
                 <DataImage
-                  uri={hospital.imageUrl}
+                  source={hospital.imageSource}
                   alt={hospital.name}
                   style={styles.hospitalThumb}
                 />
@@ -259,7 +258,7 @@ export default function HomeScreen() {
                   style={styles.doctorCard}
                 >
                   <DataImage
-                    uri={doctor.imageUrl}
+                    source={doctor.imageSource}
                     alt={doctor.name}
                     initials={doctor.name.slice(4, 6)}
                     style={styles.doctorPhoto}

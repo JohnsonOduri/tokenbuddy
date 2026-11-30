@@ -135,7 +135,7 @@ export default function SelectSlotScreen() {
 
       <View style={styles.doctorSummary}>
         <DataImage
-          uri={doctor.imageUrl}
+          source={doctor.imageSource}
           alt={doctor.name}
           initials={doctor.name.slice(4, 6)}
           contentPosition="top"

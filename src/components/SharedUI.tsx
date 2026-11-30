@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image, type ImageSource } from 'expo-image';
 import { ArrowLeft, MapPin, Star } from 'lucide-react-native';
 import { useRouter, type Href } from 'expo-router';
 import {
@@ -205,7 +205,7 @@ export function ChoiceChip({ label, selected, onPress }: ChoiceChipProps) {
 }
 
 type DataImageProps = {
-  uri: string;
+  source: number | ImageSource;
   alt: string;
   style: StyleProp<ViewStyle>;
   initials?: string;
@@ -213,7 +213,7 @@ type DataImageProps = {
 };
 
 export function DataImage({
-  uri,
+  source,
   alt,
   style,
   initials,
@@ -225,7 +225,7 @@ export function DataImage({
     <View style={[styles.imageWrap, style]}>
       {!failed ? (
         <Image
-          source={{ uri }}
+          source={source}
           contentFit="cover"
           contentPosition={contentPosition}
           onError={() => setFailed(true)}

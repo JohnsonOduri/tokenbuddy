@@ -31,7 +31,7 @@ export default function PatientProfileScreen() {
       <ScreenHeader title="My Profile" subtitle="Your account and preferences." />
       <View style={styles.profileCard}>
         <DataImage
-          uri={patient.avatarUrl}
+          source={{ uri: patient.avatarUrl }}
           alt={`${patient.name} profile`}
           initials="AM"
           style={styles.avatar}

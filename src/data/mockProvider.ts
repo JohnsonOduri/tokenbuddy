@@ -6,6 +6,7 @@ import type {
   Provider,
   TimeSlot,
 } from '@/src/types/availability';
+import { mockImages } from '@/src/data/mockImages';
 import {
   addDays,
   formatDateKey,
@@ -20,8 +21,7 @@ export const mockProvider: Provider = {
   hospital: 'Apollo Hospitals',
   location: 'Jubilee Hills, Hyderabad',
   experienceYears: 12,
-  avatarUrl:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBbRJl2ifvA4NpbnkiPRabyGOKLunNG9ZKEm4lsAFiUNOz_NNzULfzJg0xT3HwZDaEwEDcRfj7oTH54a8JhSz9nVUgmbVLnUl4izQecfjwiUZh8BUVmCCJb6W467Y5H2wu9F6ns62WPGcd1ZgG0_t5tkUPxMqZXxPP1vhARr07erH9BykNxPPvgQXA7rbA_95ymlpy65E8Dy_hSA79GGUHB1HAMoGgkG_2gbj-fQuDUVi9oKzg',
+  avatarSource: mockImages.doctorArjun,
 };
 
 export const mockPatient: Patient = {
@@ -36,8 +36,7 @@ export const hospitals: Hospital[] = [
   {
     id: 'apollo',
     name: 'Apollo Hospitals',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrB8rPUB-36ZNo0GOKyT5k1SUAsOJ4M4hwglpZa82bZi3mADRXHCPP30goO3xielCvoO30J064pz0Z5D8za-pc54EBx1ef0vzo671m9dD3HgFs3WkQf1sqyxDyu4hAEuL4mEz-tjy_qZy0tKJXA7MNlJ2LnNfPuKiDGu_7ujaVPXxT878HU8gLj4CTA1kmDyiIDbMBQ16YL57vAJGmIVk4Df22UrHcjozaRfQYcjI9CSUDs8qHMMfiWS',
+    imageSource: mockImages.hospitalApollo,
     address: 'Road No. 72, Jubilee Hills, Hyderabad, Telangana 500033',
     neighbourhood: 'Jubilee Hills',
     distanceKm: 2.4,
@@ -52,8 +51,7 @@ export const hospitals: Hospital[] = [
   {
     id: 'yashoda',
     name: 'Yashoda Hospitals',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAK18E8QlT8pA6HF8XCwrSigGiqKzxYNxdfSzG7DRZlNlGSU7g9tgfB974CzKnFR5y4dV_NE-TmlqPVxDGMRug7Tk_S-G5XmwPEG15IJ7-zHCqpR3rrC4jelXbis1ixIuluOZ08UAt4xQWgI6dyFpUd67FcpNW2yJi0V86S2p022MnzgXneMnoRYQNwpKrd4pCGe69oBsZw4xwc26HI_8T2fEGImvrNLriAZALfp1-plwEaGDjZikpC0A',
+    imageSource: mockImages.hospitalYashoda,
     address: 'Rajbhavan Road, Somajiguda, Hyderabad, Telangana 500082',
     neighbourhood: 'Somajiguda',
     distanceKm: 3.8,
@@ -68,8 +66,7 @@ export const hospitals: Hospital[] = [
   {
     id: 'kims',
     name: 'KIMS Hospitals',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDeJpDH1SnC521mPm2RUUP72ib1-kUq7sLilww2gxcOd_3P_4SZ0ktbcVUthiRIVwlQ0JP6HHKdlPzbyXg7Y_fEDxV-T9q4-1OOtDQfxpIeeIc4iiFA2G5bATaheyh4_qxpuLA4Rr2M_3WI5qhkj0GwgXXF84tWj9bURy7im2CC8Ii_siSBVuTAwwdPkY6z2Y_kO3OZPBidJPgTG81Ge2J-2wu_MWBXlNJtDSHKzRiEeZzCTXw',
+    imageSource: mockImages.hospitalKims,
     address: 'Minister Road, Secunderabad, Telangana 500003',
     neighbourhood: 'Secunderabad',
     distanceKm: 5.1,
@@ -84,8 +81,7 @@ export const hospitals: Hospital[] = [
   {
     id: 'aster-prime',
     name: 'Aster Prime Hospital',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCRJPJz73riBiJkg1yOvKr0eavSAgUXlDZBmO7a4-rgHOAb5aGFa9Xhf8Y6ztxcaLjYHWX4QRNie2QzBTNtLLNwHRypTWhl0EcM-1J8q_d4YBRBF8gncx7LlaWdHRlk7MaaIorxcWFopAQnmCo6fObXsrbgYy6qq0tGygy63sK341K3fy_niHMLzL7jToUJrrC3u6G-YbHDO9C00wqYqfR82SRnxPm6SYazvzCq63j7byHYYqqUQA',
+    imageSource: mockImages.hospitalAsterPrime,
     address: 'Ameerpet, Hyderabad, Telangana 500016',
     neighbourhood: 'Ameerpet',
     distanceKm: 4.2,
@@ -104,7 +100,7 @@ export const doctors: Doctor[] = [
     id: 'arjun-mehta',
     name: 'Dr. Arjun Mehta',
     specialty: 'Cardiologist',
-    imageUrl: mockProvider.avatarUrl ?? '',
+    imageSource: mockImages.doctorArjun,
     hospitalId: 'apollo',
     experienceYears: 12,
     patientsTreated: '5K+',
@@ -120,8 +116,7 @@ export const doctors: Doctor[] = [
     id: 'ananya-rao',
     name: 'Dr. Ananya Rao',
     specialty: 'Dermatologist',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCFmpLXvecKbENV6y5xoxMZoPChJBjpfcAiVnSHczuIFppwEjn6y_8cyePMBPctD5Be5OZd-wap8WW5sbAujwoLzZle3GDdaptz2fB7Tw6N0byQRmsvzoBVEFpbfA7QLTNEBPT18cuDAMxW3c9kEX_bCV0nVmH0jaonQWbgLAyO2HS9lsYN3EWFvBuqwuSvAfNCWf6utNi3p4DHSZ6zBIl4sPR4EEQl5iJfk4zv9Fy3nIXCP0j0',
+    imageSource: mockImages.doctorAnanya,
     hospitalId: 'yashoda',
     experienceYears: 9,
     patientsTreated: '3K+',
@@ -137,8 +132,7 @@ export const doctors: Doctor[] = [
     id: 'meera-reddy',
     name: 'Dr. Meera Reddy',
     specialty: 'Orthopedic Surgeon',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC_Sld4dQfpAS__lybgrTjwXu0ze856FAx8-pEAKJ5I32Qo-71dJ9YQrj1ovZ2GyOddyoq5aXDMAbb3XfGMPVoIjAnAxBZGxDPPULQYYiRMmnBvQJ5Fbp_xiYD6rQCWSDySwxXdPaC68uvtnTRg2UxXMoA3pEl3WyeDIBZ_8sZ1WRsRJUWOmzORkPo9F4aMKqw1ndPF9gosRzkHcHimX7sRLBzIUzGPQW4wHG5-B4iKqbjKQA4',
+    imageSource: mockImages.doctorMeera,
     hospitalId: 'apollo',
     experienceYears: 10,
     patientsTreated: '4K+',
@@ -154,8 +148,7 @@ export const doctors: Doctor[] = [
     id: 'vikram-nair',
     name: 'Dr. Vikram Nair',
     specialty: 'Neurologist',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBwiPFvKmjof4eJx484N5A2-el3m2dX5zEOp3hKUwefDYFFO3Y7Zi4u2EW4MT4tsJNgK9mkXAMXfUIOvLuVel7OZ7PwcQq2I5jVFMAloLAw-TfIlQSnJlgE4I0koT9Hy4rHnZCZK2dqMCtDl-aL24AQfGT0BE_VTK8woHlXKkXQ-BvZZIUGFp_nf1hh4iqR5pnaOb8_PDZDfSzynXhJ28Rhlm1-hhsK-z6oFAZTEGsKm-cA_a01',
+    imageSource: mockImages.doctorVikram,
     hospitalId: 'kims',
     experienceYears: 15,
     patientsTreated: '7K+',

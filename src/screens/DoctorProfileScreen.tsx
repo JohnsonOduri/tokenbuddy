@@ -100,7 +100,7 @@ export default function DoctorProfileScreen() {
       >
         <View style={styles.hero}>
           <DataImage
-            uri={doctor.imageUrl}
+            source={doctor.imageSource}
             alt={doctor.name}
             initials={doctor.name.slice(4, 6)}
             contentPosition="top"

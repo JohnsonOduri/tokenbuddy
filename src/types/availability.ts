@@ -1,3 +1,7 @@
+import type { ImageSource } from 'expo-image';
+
+export type MockImageSource = number | ImageSource;
+
 export type Provider = {
   id: string;
   name: string;
@@ -5,7 +9,7 @@ export type Provider = {
   hospital: string;
   location: string;
   experienceYears: number;
-  avatarUrl?: string;
+  avatarSource?: MockImageSource;
 };
 
 export type TimeSlot = {
@@ -19,7 +23,7 @@ export type AvailabilityByDate = Record<string, TimeSlot[]>;
 export type Hospital = {
   id: string;
   name: string;
-  imageUrl: string;
+  imageSource: MockImageSource;
   address: string;
   neighbourhood: string;
   distanceKm: number;
@@ -35,7 +39,7 @@ export type Doctor = {
   id: string;
   name: string;
   specialty: string;
-  imageUrl: string;
+  imageSource: MockImageSource;
   hospitalId: string;
   experienceYears: number;
   patientsTreated: string;
