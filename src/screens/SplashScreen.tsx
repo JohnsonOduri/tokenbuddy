@@ -1,53 +1,77 @@
 import { useEffect } from 'react';
-import { HeartPulse, ShieldCheck, Sparkles } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import { useVideoPlayer, VideoView } from 'expo-video';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { colors, radii, spacing, typefaces } from '@/src/theme/tokens';
+const SPLASH_BACKGROUND = '#E4E6CF';
+const VIDEO_FALLBACK_DELAY_MS = 5000;
 
 export default function SplashScreen() {
   const router = useRouter();
+  const { height, width } = useWindowDimensions();
+  const videoSize = Math.min(width * 0.88, height * 0.62, 420);
+  const player = useVideoPlayer(
+    require('../../assets/mockdata/videos/TokenBuddySplash.mp4'),
+    (videoPlayer) => {
+      videoPlayer.loop = false;
+      videoPlayer.muted = true;
+    },
+  );
 
   useEffect(() => {
-    const timer = setTimeout(() => router.replace('/(tabs)'), 2200);
-    return () => clearTimeout(timer);
-  }, [router]);
+    let hasNavigated = false;
+    const showApp = () => {
+      if (hasNavigated) {
+        return;
+      }
+
+      hasNavigated = true;
+      router.replace('/(tabs)');
+    };
+
+    const endSubscription = player.addListener('playToEnd', showApp);
+    const statusSubscription = player.addListener(
+      'statusChange',
+      ({ status }) => {
+        if (status === 'error') {
+          showApp();
+        } else if (status === 'readyToPlay') {
+          player.play();
+        }
+      },
+    );
+    if (player.status === 'readyToPlay') {
+      player.play();
+    }
+    const fallbackTimer = setTimeout(showApp, VIDEO_FALLBACK_DELAY_MS);
+
+    return () => {
+      endSubscription.remove();
+      statusSubscription.remove();
+      clearTimeout(fallbackTimer);
+    };
+  }, [player, router]);
 
   return (
     <View style={styles.screen}>
-      <View style={styles.topSpace} />
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="TokenBuddy home"
-        onPress={() => router.replace('/(tabs)')}
-        style={styles.brand}
+      <View
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel="TokenBuddy splash animation"
+        style={[
+          styles.videoFrame,
+          { height: videoSize, width: videoSize },
+        ]}
       >
-        <Animated.View entering={ZoomIn.duration(450)} style={styles.logo}>
-          <HeartPulse size={42} color={colors.onSageTint} strokeWidth={1.7} />
-          <View style={styles.logoSpark}>
-            <Sparkles size={15} color={colors.deepSage} />
-          </View>
-        </Animated.View>
-        <Animated.View entering={FadeInDown.delay(160).duration(450)} style={styles.brandCopy}>
-          <Text style={styles.brandTitle}>TokenBuddy</Text>
-          <Text style={styles.tagline}>Better care, closer to you.</Text>
-        </Animated.View>
-      </Pressable>
-
-      <Animated.View entering={FadeInDown.delay(300).duration(450)} style={styles.bottom}>
-        <View style={styles.trust}>
-          <ShieldCheck size={17} color={colors.onSageTint} />
-          <Text style={styles.trustText}>Trusted hospitals & specialists</Text>
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.replace('/(tabs)')}
-          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
-        >
-          <Text style={styles.buttonText}>Get Started</Text>
-        </Pressable>
-      </Animated.View>
+        <VideoView
+          contentFit="contain"
+          nativeControls={false}
+          player={player}
+          playsInline
+          style={StyleSheet.absoluteFill}
+          surfaceType="textureView"
+        />
+      </View>
     </View>
   );
 }
@@ -55,51 +79,13 @@ export default function SplashScreen() {
 const styles = StyleSheet.create({
   screen: {
     alignItems: 'center',
-    backgroundColor: '#FAF9F0',
+    backgroundColor: SPLASH_BACKGROUND,
     flex: 1,
-    justifyContent: 'space-between',
-    padding: spacing.xl,
-  },
-  topSpace: { height: 20 },
-  brand: { alignItems: 'center', gap: spacing.xl },
-  logo: {
-    alignItems: 'center',
-    backgroundColor: colors.card,
-    borderColor: colors.border,
-    borderRadius: radii.xl,
-    borderWidth: 1,
-    height: 104,
     justifyContent: 'center',
-    shadowColor: colors.text,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
-    width: 104,
   },
-  logoSpark: { position: 'absolute', right: 18, top: 18 },
-  brandCopy: { alignItems: 'center', gap: spacing.sm },
-  brandTitle: {
-    color: colors.text,
-    fontFamily: typefaces.bold,
-    fontSize: 31,
-    letterSpacing: -0.5,
+  videoFrame: {
+    backgroundColor: SPLASH_BACKGROUND,
+    borderRadius: 40,
+    overflow: 'hidden',
   },
-  tagline: { color: colors.secondaryText, fontFamily: typefaces.medium, fontSize: 15 },
-  bottom: { alignSelf: 'stretch', gap: spacing.lg, paddingBottom: spacing.xxl },
-  trust: {
-    alignItems: 'center',
-    alignSelf: 'center',
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
-  trustText: { color: colors.onSageTint, fontFamily: typefaces.medium, fontSize: 12 },
-  button: {
-    alignItems: 'center',
-    backgroundColor: colors.text,
-    borderRadius: radii.full,
-    justifyContent: 'center',
-    minHeight: 54,
-  },
-  buttonPressed: { opacity: 0.82, transform: [{ scale: 0.99 }] },
-  buttonText: { color: colors.white, fontFamily: typefaces.semibold, fontSize: 15 },
 });

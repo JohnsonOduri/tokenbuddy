@@ -33,7 +33,7 @@ export default function PatientProfileScreen() {
         <DataImage
           source={{ uri: patient.avatarUrl }}
           alt={`${patient.name} profile`}
-          initials="AM"
+          initials="JO"
           style={styles.avatar}
         />
         <View style={styles.profileCopy}>

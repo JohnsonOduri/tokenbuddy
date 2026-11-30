@@ -35,7 +35,8 @@
           "backgroundColor": "#F8F9F5"
         }
       ],
-      "expo-image"
+      "expo-image",
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true

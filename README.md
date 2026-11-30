@@ -14,6 +14,10 @@ Mock photos are bundled in `assets/mockdata/images/`; the existing Johnson
 Oduri avatar is unchanged. See that folder's README for image sources and
 instructions for adding more local files.
 
+The app opens with a centered, rounded splash video from
+`assets/mockdata/videos/TokenBuddySplash.mp4` and continues to the app when
+playback ends.
+
 ## Run
 
 Use Node.js 22.13+ or 24.3+ with Expo SDK 58.
