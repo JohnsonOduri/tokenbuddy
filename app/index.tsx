@@ -1,3 +1,5 @@
-import ProviderAvailabilityScreen from '@/src/screens/ProviderAvailabilityScreen';
+import { Redirect } from 'expo-router';
 
-export default ProviderAvailabilityScreen;
+export default function IndexRoute() {
+  return <Redirect href="/splash" />;
+}

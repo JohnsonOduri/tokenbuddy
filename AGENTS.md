@@ -1,9 +1,9 @@
-# AGENTS.md --- Provider Availability Management Assessment
+# AGENTS.md --- TokenBuddy Mobile App Assessment
 
 ## 1. Mission
 
-Build a polished, reliable **Provider Availability Management** mobile
-screen using **React Native and TypeScript**.
+Build a polished, reliable **TokenBuddy healthcare appointment app** using
+**React Native and TypeScript**, following the supplied 12 Stitch screens.
 
 This is a short technical screening assignment. The evaluator explicitly
 wants to assess:
@@ -14,22 +14,24 @@ wants to assess:
 -   State management
 -   Overall coding approach
 
-The requested functionality is limited to:
+The connected patient and provider experience includes:
 
-1.  Provider profile display
-2.  Date selection
-3.  Adding and removing available time slots
-4.  Displaying saved availability
+1.  Splash and home
+2.  Hospital discovery and hospital details
+3.  Doctor profiles and availability previews
+4.  Appointment date and time selection, review, and confirmation
+5.  Upcoming and past appointments, including cancellation and details
+6.  Patient profile and provider availability management
 
 **Do not build or integrate a backend.** Use mock data and local state
 to demonstrate the complete experience. An Android emulator is an
 accepted demo target.
 
-> Scope clarification: the supplied assessment describes an
-> availability-management screen, not a standalone splash-screen
-> exercise. Prioritise the working availability-management experience.
-> Do not spend assessment time building unrelated features or a
-> decorative splash screen.
+> Scope clarification: build the connected 12-screen experience rather
+> than a standalone splash screen. The splash is a brief entry point;
+> prioritise working discovery, booking, appointment management, and
+> provider availability. Keep data local and do not add unrelated product
+> features.
 
 ## 2. Working rules for the agent
 
@@ -76,6 +78,24 @@ complete, maintainable, and polished, without unnecessary abstraction.
     APIs.
 
 ## 4. Required screen and behaviour
+
+Implement the following connected screens and journeys:
+
+-   Splash and Home: enter the app, discover nearby hospitals and
+    recommended doctors, and navigate to discovery.
+-   Explore and Hospital Details: search/filter sample hospitals, view
+    hospital information, and open a listed doctor.
+-   Doctor Profile: show doctor details, preview availability, and start a
+    booking for a selected date or time.
+-   Select Date & Time, Review, and Confirmation: choose an unbooked
+    available slot, review mock patient and visit details, then create
+    one shared appointment record.
+-   My Appointments and Appointment Details: view upcoming and past
+    records, inspect details, and cancel a confirmed visit.
+-   Patient Profile: show sample patient information and links to
+    appointments and provider availability.
+-   Provider Availability: manage date-specific slots using the
+    requirements below.
 
 ### 4.1 Provider profile
 

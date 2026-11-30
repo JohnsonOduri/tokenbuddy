@@ -60,3 +60,17 @@ export function formatMonthLabel(dateKey: string): string {
     year: 'numeric',
   }).format(date);
 }
+
+export function formatLongDateLabel(dateKey: string): string {
+  const date = parseDateKey(dateKey);
+  if (!date) {
+    throw new RangeError(`Invalid date key: ${dateKey}`);
+  }
+
+  return new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(date);
+}

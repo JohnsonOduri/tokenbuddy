@@ -1,12 +1,17 @@
 # TokenBuddy
 
-TokenBuddy is an Expo + React Native availability-management demo based on
-the supplied Stitch provider-availability screen.
+TokenBuddy is an Expo + React Native healthcare discovery and appointment
+booking demo based on the supplied 12-screen Stitch designs. It includes
+hospital discovery, doctor profiles, date/time selection, appointment review
+and confirmation, appointment history and cancellation, patient profile, and
+provider availability management.
 
-The screen shows a sample cardiologist, lets you move through dates, add and
-remove time slots, and validates missing, invalid, duplicate, and overlapping
-times. Availability is mock data held in React state; changes last only for
-the current app session and are not sent to a backend.
+All hospitals, doctors, patients, appointment records, and schedules are
+mocked. Changes are held in React state for the current app session only;
+there is no backend or persistent storage.
+
+Mock photo drop folder: `assets/mockdata/images/`. See its README for the
+image checklist and source locations to update when adding local files.
 
 ## Run
 

@@ -14,9 +14,10 @@ import { AvailabilitySlotList } from '@/src/components/AvailabilitySlotList';
 import { AvailabilitySummary } from '@/src/components/AvailabilitySummary';
 import { DateSelector } from '@/src/components/DateSelector';
 import { ProviderProfileCard } from '@/src/components/ProviderProfileCard';
-import { createMockAvailability, mockProvider } from '@/src/data/mockProvider';
+import { mockProvider } from '@/src/data/mockProvider';
+import { useAppData } from '@/src/state/AppDataContext';
 import { colors, radii, spacing, typefaces } from '@/src/theme/tokens';
-import type { AvailabilityByDate, TimeSlot } from '@/src/types/availability';
+import type { TimeSlot } from '@/src/types/availability';
 import {
   addDays,
   formatDateKey,
@@ -29,6 +30,8 @@ const DATE_WINDOW_SIZE = 5;
 
 export default function ProviderAvailabilityScreen() {
   const [windowStart, setWindowStart] = useState(() => startOfDay(new Date()));
+  const { availabilityByDate, addAvailabilitySlot, removeAvailabilitySlot } =
+    useAppData();
   const dateKeys = useMemo(
     () =>
       Array.from({ length: DATE_WINDOW_SIZE }, (_, index) =>
@@ -37,8 +40,6 @@ export default function ProviderAvailabilityScreen() {
     [windowStart],
   );
   const [selectedDate, setSelectedDate] = useState(() => dateKeys[0] ?? '');
-  const [availabilityByDate, setAvailabilityByDate] =
-    useState<AvailabilityByDate>(() => createMockAvailability(dateKeys));
   const [isAddModalVisible, setIsAddModalVisible] = useState(false);
 
   const visibleSlots = sortTimeSlots(availabilityByDate[selectedDate] ?? []);
@@ -51,20 +52,12 @@ export default function ProviderAvailabilityScreen() {
   };
 
   const addSlot = (slot: TimeSlot) => {
-    setAvailabilityByDate((current) => ({
-      ...current,
-      [selectedDate]: [...(current[selectedDate] ?? []), slot],
-    }));
+    addAvailabilitySlot(selectedDate, slot);
     setIsAddModalVisible(false);
   };
 
   const removeSlot = (slotId: string) => {
-    setAvailabilityByDate((current) => ({
-      ...current,
-      [selectedDate]: (current[selectedDate] ?? []).filter(
-        (slot) => slot.id !== slotId,
-      ),
-    }));
+    removeAvailabilitySlot(selectedDate, slotId);
   };
 
   return (

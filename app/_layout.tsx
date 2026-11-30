@@ -13,6 +13,9 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { AppDataProvider } from '@/src/state/AppDataContext';
+import { colors } from '@/src/theme/tokens';
+
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -40,9 +43,29 @@ export default function RootLayout() {
   }
 
   return (
-    <>
+    <AppDataProvider>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }} />
-    </>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.surface },
+          animation: 'slide_from_right',
+        }}
+      >
+        <Stack.Screen name="index" options={{ animation: 'fade' }} />
+        <Stack.Screen name="splash" options={{ animation: 'fade' }} />
+        <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+        <Stack.Screen name="hospitals/[hospitalId]" />
+        <Stack.Screen name="doctors/[doctorId]" />
+        <Stack.Screen name="booking/select-slot" />
+        <Stack.Screen name="booking/review" />
+        <Stack.Screen
+          name="booking/confirmation"
+          options={{ animation: 'fade_from_bottom' }}
+        />
+        <Stack.Screen name="appointments/[appointmentId]" />
+        <Stack.Screen name="provider/availability" />
+      </Stack>
+    </AppDataProvider>
   );
 }

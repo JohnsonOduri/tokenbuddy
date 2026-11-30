@@ -6,12 +6,11 @@ import { colors, typefaces } from '@/src/theme/tokens';
 export default function NotFoundScreen() {
   return (
     <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
+      <Stack.Screen options={{ title: 'Page not found' }} />
       <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
-
-        <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
+        <Text style={styles.title}>This page isn&apos;t available.</Text>
+        <Link href="/(tabs)" style={styles.link}>
+          <Text style={styles.linkText}>Return to Home</Text>
         </Link>
       </View>
     </>
@@ -20,8 +19,8 @@ export default function NotFoundScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     alignItems: 'center',
+    flex: 1,
     justifyContent: 'center',
     padding: 20,
   },
