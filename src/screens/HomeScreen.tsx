@@ -15,6 +15,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   AppButton,
@@ -66,7 +67,7 @@ export default function HomeScreen() {
   });
 
   return (
-    <View style={styles.screen}>
+    <SafeAreaView edges={['top']} style={styles.screen}>
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
@@ -97,7 +98,7 @@ export default function HomeScreen() {
             <DataImage
               source={{ uri: patient.avatarUrl }}
               alt={`${patient.name} profile`}
-              initials="AM"
+              initials="JO"
               style={styles.patientAvatar}
             />
           </Pressable>
@@ -290,7 +291,7 @@ export default function HomeScreen() {
           </ScrollView>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 

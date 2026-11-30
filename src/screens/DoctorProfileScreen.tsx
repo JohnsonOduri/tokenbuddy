@@ -9,6 +9,7 @@ import {
 } from 'lucide-react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   AppButton,
@@ -93,7 +94,7 @@ export default function DoctorProfileScreen() {
   };
 
   return (
-    <View style={styles.screen}>
+    <SafeAreaView edges={['top']} style={styles.screen}>
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -241,7 +242,7 @@ export default function DoctorProfileScreen() {
       <View style={styles.footer}>
         <AppButton label="Book Appointment" onPress={startBooking} />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
